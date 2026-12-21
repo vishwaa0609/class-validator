@@ -51,7 +51,11 @@ export class Validator {
     maybeValidatorOptions?: ValidatorOptions
   ): Promise<void> {
     const errors = await this.coreValidate(objectOrSchemaName, objectOrValidationOptions, maybeValidatorOptions);
-    if (errors.length) return Promise.reject(errors);
+    if (errors.length) {
+      const error = new Error('Validation failed');
+      (error as any).errors = errors;
+      return Promise.reject(error);
+    }
   }
 
   /**

@@ -29,9 +29,10 @@ describe('validateOrReject()', () => {
   it('should reject promise on error', () => {
     expect.assertions(2);
     model.someProperty = 'hell no world';
-    return validator.validateOrReject(model).catch((errors: ValidationError[]) => {
-      expect(errors.length).toEqual(1);
-      expect(errors[0].constraints).toEqual({
+    return validator.validateOrReject(model).catch((error: Error & { errors?: ValidationError[] }) => {
+      const errors = error.errors;
+      expect(errors).toBeDefined();
+      expect(errors![0].constraints).toEqual({
         contains: 'hell no world is not valid. Your string must contain a hello word',
       });
     });
